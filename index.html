@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Labour Company Limited</title>
+    <link rel="icon" type="image/jpg" href="icon.jpg">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- ScrollReveal Library -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        /* CSS styles merged here */
+        @import url('https://fonts.googleapis.com/css?family=Montserrat:300,400,700&display=swap');
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        html {
+            font-size: 10px;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll during animations */
+        }
+        a {
+            text-decoration: none;
+        }
+        .container {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+        p {
+            color: #333; /* Darker text for readability */
+            font-size: 1.4rem;
+            margin-top: 5px;
+            line-height: 2.5rem;
+            font-weight: 300;
+            letter-spacing: .05rem;
+        }
+        .section-title {
+            font-size: 4rem;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            text-align: center;
+        }
+        .section-title span {
+            color: #007bff; /* Blue accent */
+        }
+        .cta {
+            display: inline-block;
+            padding: 10px 30px;
+            color: #007bff; /* Blue accent */
+            background-color: transparent;
+            border: 2px solid #007bff; /* Blue accent */
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: .1rem;
+            margin-top: 30px;
+            transition: .3s ease;
+            transition-property: background-color, color;
+        }
+        .cta:hover {
+            color: white;
+            background-color: #007bff; /* Blue accent */
+        }
+        .brand h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            color: white;
+        }
+        .brand h1 span {
+            color: #007bff; /* Blue accent */
+        }
+
+        .apply-text {
+            color: rgb(0, 0, 0);
+            font-size: 1.5em;
+        }
+
+        .apply-text strong {
+            color: #000000; /* Highlight apply text */
+            transition: color 0.3s ease;
+        }
+
+        .apply-text strong:hover {
+            color: #0207ff;
+        }
+
+        /* Header Section */
+        #header {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: auto;
+        }
+        #header .header {
+            min-height: 8vh;
+            background-color: rgba(0, 0, 0, 0.308); /* Semi-transparent black */
+            transition: .3s ease background-color;
+        }
+        #header .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            max-width: 1300px;
+            padding: 0 10px;
+        }
+        #header .nav-list ul {
+            list-style: none;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.9); /* Opaque black */
+            width: 100vw;
+            height: 100vh;
+            left: 100%;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            overflow: hidden;
+            transition: .5s ease left;
+        }
+        #header .nav-list ul.active {
+            left: 0;
+        }
+        #header .nav-list ul a {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: .2rem;
+            text-decoration: none;
+            color: white;
+            text-transform: uppercase;
+            padding: 20px;
+            display: block;
+        }
+        #header .nav-list ul a::after {
+            content: attr(data-after);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: rgba(255, 255, 255, 0.05); /* Very faint white */
+            font-size: 13rem;
+            letter-spacing: 50px;
+            z-index: -1;
+            transition: .3s ease letter-spacing;
+        }
+        #header .nav-list ul li:hover a::after {
+            transform: translate(-50%, -50%) scale(1);
+            letter-spacing: initial;
+        }
+        #header .nav-list ul li:hover a {
+            color: #007bff; /* Blue accent on hover */
+        }
+        #header .hamburger {
+            height: 60px;
+            width: 60px;
+            display: inline-block;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            cursor: pointer;
+            transform: scale(.8);
+            margin-right: 20px;
+        }
+        #header .hamburger::after {
+            position: absolute;
+            content: '';
+            height: 100%;
+            width: 100%;
+            border-radius: 50%;
+            border: 3px solid white;
+            animation: hamburger_puls 1s ease infinite;
+        }
+        #header .hamburger .bar {
+            height: 2px;
+            width: 30px;
+            position: relative;
+            background-color: white;
+            z-index: -1;
+        }
+        #header .hamburger .bar::after,
+        #header .hamburger .bar::before {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            left: 0;
+            background-color: white;
+            transition: .3s ease;
+            transition-property: top, bottom;
+        }
+        #header .hamburger .bar::after {
+            top: 8px;
+        }
+        #header .hamburger .bar::before {
+            bottom: 8px;
+        }
+        #header .hamburger.active .bar::before {
+            bottom: 0;
+        }
+        #header .hamburger.active .bar::after {
+            top: 0;
+        }
+
+        /* Hero Section */
+        #hero {
+            background-image: url("ship.jpg");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            background-color: #3333337e;
+            z-index: 1;
+        }
+        #hero::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Darker overlay */
+            z-index: -1;
+        }
+        #hero .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+            justify-content: flex-start;
+            flex-direction: column; /* Align items in a column */
+            text-align: center; /* Center text */
+        }
+        #hero h1 {
+            display: block;
+            width: fit-content;
+            text-align: left;
+            font-size: 4rem;
+            position: relative;
+            color: transparent;
+            animation: text_reveal .5s ease forwards;
+            animation-delay: 1s;
+        }
+        #hero h1:nth-child(1) {
+            animation-delay: 1s;
+        }
+        #hero h1:nth-child(2) {
+            animation-delay: 2s;
+        }
+        #hero h1 span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background-color: #0077ff; /* Blue accent */
+            animation: text_reveal_box 1s ease;
+            animation-delay: .5s;
+        }
+        #hero h1:nth-child(1) span {
+            animation-delay: .5s;
+        }
+        #hero h1:nth-child(2) span {
+            animation-delay: 1.5s;
+        }
+        #hero .cta {
+            margin-top: 50px; /* More space for the button */
+        }
+
+        /* Services Section */
+        #services {
+            background-color: #f8f9fa; /* Light background for services */
+        }
+        #services .services {
+            flex-direction: column;
+            text-align: center;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 100px 0;
+        }
+        #services .service-top {
+            max-width: 800px; /* Wider text area */
+            margin: 0 auto;
+        }
+        #services .service-category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: white; /* White background for service categories */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            /* Hidden initially by JS logic implicitly, but clean CSS helps */
+        }
+        #services .service-category h2 {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        #services .service-category .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        #services .service-category .text {
+            flex: 1;
+            text-align: left;
+            padding: 20px;
+        }
+        #services .service-category .images {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 20px;
+            width: 100%;
+        }
+        #services .service-category .images img {
+            height: 150px; /* Fixed height for images */
+            width: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        #services .request-button-container {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        /* About Section */
+        #about {
+            background-color: #e9ecef; /* Light grey background */
+            overflow: hidden; /* Important for side slide animations */
+        }
+        #about .about {
+            flex-direction: column-reverse;
+            text-align:center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+        #about .col-left {
+            width: 250px;
+            height: 360px;
+        }
+        #about .col-right {
+            width: 100%;
+        }
+        #about .col-right h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: .2rem;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+        #about .col-right p {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        #about .col-left .about-img {
+            height: 100%;
+            width: 100%;
+            position: relative;
+            border: 10px solid white;
+            box-shadow: 0 4px 8px rgb(0, 0, 0);
+        }
+        #about .col-left .about-img::after {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 19px;
+            height: 98%;
+            width: 98%;
+            border: 7px solid #007bff; /* Blue accent border */
+            z-index: -1;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: white;
+        }
+        #contact .contact {
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 0;
+        }
+        #contact .contact-items {
+            width: 100%; /* Adjust for better layout */
+            display: flex;
+            flex-wrap: wrap; /* Allow items to wrap */
+            justify-content: center; /* Center items */
+        }
+        #contact .contact-item {
+            width: calc(100% - 60px); /* Adjust width for mobile */
+            max-width: 350px; /* Max width for individual items */
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 15px; /* Adjust margin */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            box-shadow: 0px 0px 18px 0 rgba(0, 0, 0, 0.096);
+            transition: .3s ease box-shadow;
+            background-color: #f8f9fa; /* Light background for contact items */
+        }
+        #contact .contact-item:hover {
+            box-shadow: 0px 0px 5px 0 rgb(0, 0, 0);
+        }
+        #contact .icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #007bff; /* Blue icon color */
+            font-size: 4rem; /* Larger icon size */
+        }
+        #contact .contact-info h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        #contact .contact-info h2 {
+            font-size: 1.3rem;
+            line-height: 2rem;
+            font-weight: 500;
+            color: #555;
+        }
+        #contact .contact-info a {
+            color: #555;
+            transition: .3s ease color;
+        }
+        #contact .contact-info a:hover {
+            color: #007bff;
+        }
+
+        /* Footer */
+        #footer {
+            background-image: linear-gradient(60deg, #1f2833 0%, #343a40 100%); /* Darker gradient */
+        }
+        #footer .footer {
+            min-height: 200px;
+            flex-direction: column;
+            padding-top: 50px;
+            padding-bottom: 10px;
+        }
+        #footer h2 {
+            color: white;
+            font-weight: 500;
+            font-size: 1.8rem;
+            letter-spacing: .1rem;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        #footer .social-icon {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        #footer .social-item {
+            height: 50px;
+            width: 50px;
+            margin: 0 5px;
+        }
+        #footer .social-item img {
+            filter: grayscale(1);
+            transition: .3s ease filter;
+        }
+        #footer .social-item:hover img {
+            filter: grayscale(0);
+        }
+        #footer p {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* keyframes */
+        @keyframes hamburger_puls {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.4);
+            }
+        }
+        @keyframes text_reveal_box {
+            50% {
+                width: 100%;
+                left: 0;
+            }
+            100% {
+                width: 0;
+                left: 100%;
+            }
+        }
+        @keyframes text_reveal {
+            100% {
+                color: white;
+            }
+        }
+        @keyframes text_reveal_name {
+            100% {
+                color: #007bff; /* Blue accent */
+                font-weight: 500;
+            }
+        }
+
+        /* New styles for contact buttons */
+        #contact .contact-button {
+            text-decoration: none; /* Remove underline from the entire block */
+            color: inherit; /* Ensure text color is inherited */
+            display: flex; /* Maintain flex layout */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #contact .contact-button .contact-info h2 {
+            color: #555; /* Ensure the link text color is consistent */
+            transition: color .3s ease;
+        }
+
+        #contact .contact-button:hover .contact-info h2 {
+            color: #007bff; /* Blue accent on hover for text */
+        }
+
+        /* Ensure the contact-item's box-shadow changes on hover */
+        #contact .contact-button:hover {
+            box-shadow: 0px 0px 5px 0 rgb(0, 0, 0);
+        }
+
+        /* Media Query For Tablet */
+        @media only screen and (min-width: 768px) {
+            .cta {
+                font-size: 2.5rem;
+                padding: 20px 60px;
+            }
+            h1 .section-title {
+                font-size: 6rem;
+            }
+
+            /* Hero */
+            #hero h1 {
+                font-size: 7rem;
+            }
+            /* End Hero */
+
+            /* Services Section*/
+            #services .service-category .content {
+                flex-direction: row; /* Horizontal layout for services on tablet */
+            }
+            #services .service-category .text {
+                flex: 1;
+                padding-right: 20px; /* Space between text and images */
+            }
+            #services .service-category .images {
+                flex: 1;
+                grid-template-columns: 1fr; /* Stack images vertically on tablet for better fit */
+            }
+            /* End Services Section*/
+
+            /* About */
+            #about .about {
+                flex-direction: row;
+            }
+            #about .col-left {
+                width: 400px; /* Adjusted width */
+                height: 500px; /* Adjusted height */
+                padding-left: 60px;
+            }
+            #about .about .col-left .about-img::after {
+                left: -45px;
+                top: 34px;
+                height: 98%;
+                width: 98%;
+                border: 10px solid #007bff; /* Blue accent border */
+            }
+            #about .col-right {
+                text-align: left;
+                padding: 30px;
+            }
+            #about .col-right h1 {
+                text-align: left;
+            }
+            /* End About */
+
+            /* Contact */
+            #contact .contact-items {
+                flex-direction: row; /* Horizontal layout for contact items */
+                justify-content: space-around;
+            }
+            #contact .contact-item {
+                width: 30%; /* Three items per row */
+                margin: 0 10px; /* Adjust margin */
+            }
+        }
+        /* Media Query For Desktop */
+        @media only screen and (min-width:1200px) {
+            /* header */
+            #header .hamburger {
+                display: none;
+            }
+            #header .nav-list ul {
+                position: initial;
+                display: block;
+                height: auto;
+                width: fit-content;
+                background-color: transparent;
+            }
+            #header .nav-list ul li {
+                display: inline-block;
+            }
+            #header .nav-list ul li a {
+                font-size: 1.8rem;
+            }
+            #header .nav-list ul a::after {
+                display: none;
+            }
+            /* End header */
+            #services .service-category .images {
+                grid-template-columns: 1fr 1fr; /* Two images side-by-side on desktop */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <section id="header">
+        <div class="header container">
+            <div class="nav-bar">
+                <div class="brand">
+                    <a href="#hero"><h1>Get labour company limited</h1></a>
+                </div>
+                <div class="nav-list">
+                    <div class="hamburger"><div class="bar"></div></div>
+                    <ul>
+                        <li><a href="#hero" data-after="Home">Home</a></li>
+                        <li><a href="Gallery.html" data-after="Gallery">Gallery</a></li>
+                        <li><a href="#services" data-after="Services">Services</a></li>
+                        <li><a href="#about" data-after="About">About</a></li>
+                        <li><a href="#contact" data-after="Contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Header -->
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero container">
+            <div>
+              <br><br><br><br><br><br><br><br><br><br><br><br>  
+              <h1>Hello, <span></span></h1>
+                <h1>Welcome to Get Labour Company Limited<span></span></h1>
+                <a href="#services" type="button" class="cta">Learn More</a>
+            </div>
+        </div>
+    </section>
+    <!-- End Hero Section -->
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="services container">
+            <div class="service-top">
+                <h1 class="section-title">Our <span>S</span>ervices</h1>
+                <p><b><b>At Get Labour Company Limited, we provide reliable and efficient labour solutions to meet diverse industry needs. Whether you require highly specialized professionals or general workforce support, our comprehensive services are designed to ensure your projects run smoothly and successfully.</b></b></p>
+            </div>
+
+            <div class="service-category">
+                <h2>Skilled Labour</h2>
+                <div class="content">
+                    <div class="text">
+                        <p><b><b>Our skilled labour force comprises experienced and certified professionals across various trades. From forklift and reach stacker operators to crane operators and supervisors and more, we connect you with qualified individuals who possess the expertise to tackle complex tasks and deliver high-quality results. Our rigorous vetting process ensures that you receive the best talent available, perfectly matched to your operations' requirements.</b></b></p>
+                    </div>
+                    <div class="images">
+                        <img src="fork.jpg" alt="Skilled Labour Image 1">
+                        <img src="reach.jpg" alt="Skilled Labour Image 2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-category">
+                <h2>Non-Skilled Labour</h2>
+                <div class="content">
+                    <div class="text">
+                        <p><b><b>For tasks requiring general assistance, our non-skilled labour services offer a flexible and dependable workforce. This includes labourers for transit, ashore, topside and more. We provide diligent and hardworking individuals ready to support your operations, ensuring efficiency and productivity. Our team is trained to follow instructions carefully and maintain a safe working environment.</b></b></p>
+                    </div>
+                    <div class="images">
+                        <img src="NS1.jpg" alt="Non-Skilled Labour Image 1">
+                        <img src="NS2.jpg" alt="Non-Skilled Labour Image 2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="request-button-container">
+                <a href="request.html" type="button" class="cta">Request for Labour Services</a>
+                <br><br>
+                <p class="apply-text">Want to work as a labourer here?<b><strong>Apply!</strong></b></a></p>
+            </div>
+        </div>
+    </section>
+    <!-- End Services Section -->
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about container">
+            <div class="col-left">
+                <div class="about-img">
+                    <img src="about.jpg" alt="About Us Image">
+                </div>
+            </div>
+            <div class="col-right">
+                <h1 class="section-title">About <span>Us</span></h1>
+                <h2>Your Trusted Labour Solutions</h2>
+                <p><b><b>Founded in July 2013, Get Labour Company Limited was established with a clear vision: to bridge the gap between businesses seeking reliable and efficient labour and individuals looking for meaningful work. Our aim is to empower industries by providing tailored workforce solutions that drive productivity and growth. We are committed to fostering strong relationships with both our clients and our labour force, ensuring fair practices, timely placements, and exceptional service. With nearly a decade of experience, we pride ourselves on our professionalism, integrity, and dedication to excellence in every operation we undertake.</b></b></p>
+            </div>
+        </div>
+    </section>
+    <!-- End About Section -->
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact container">
+            <div><h1 class="section-title">Contact <span>info</span></h1></div>
+            <div class="contact-items">
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="contact-info">
+                        <h1>Phone</h1>
+                        <h2>+233 303 961 288</h2>
+                        <h2>+233 558 007 876</h2>
+                    </div>
+                </div>
+                <a href="mailto:getlabourcompanylimited@gmail.com" class="contact-item contact-button"> <!-- Added class 'contact-button' for styling -->
+                  <div class="icon"><i class="fas fa-envelope"></i></div>
+                     <div class="contact-info">
+                      <h1>Email</h1>
+                    <h2>getlabourcompanylimited@gmail.com</h2> <!-- Removed inner <a> tag as the parent is now clickable -->
+                   </div>
+                </a>
+            <a href="https://maps.app.goo.gl/DQjTvmnAtJSaEqmM9" target="_blank" class="contact-item contact-button"> <!-- Added class 'contact-button' for styling -->
+                   <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-info">
+                      <h1>Address</h1>
+                 <h2>Meridian Rd</h2> <!-- Removed inner <a> tag as the parent is now clickable -->
+                 </div>
+                    </a>
+            </div>
+        </div>
+    </section>
+    <!-- End Contact Section -->
+
+    <!-- Footer -->
+    <section id="footer">
+        <div class="footer container">
+            <div class="brand"><h1><span>G</span>L<span>C</span>L</h1></div>
+            <h2>Your Complete Labour Solution</h2>
+            <div class="social-icon">
+                <div class="social-item">
+                    <a href="#"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook"></a>
+                </div>
+                <div class="social-item">
+                    <a href="#"><img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram"></a>
+                </div>
+                <div class="social-item">
+                    <a href="https://x.com/glcl62025"><img src="https://img.icons8.com/color/48/000000/twitterx.png" alt="Twitter"></a>
+                </div>
+                <div class="social-item">
+                    <a href="https://www.linkedin.com/in/getlabour-2025i"><img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn"></a>
+                </div>
+            </div>
+            <p>Copyright @2025 GLCL. All Rights Reserved</p>
+        </div>
+    </section>
+    <!-- End Footer -->
+
+    <script>
+        // Existing Menu Script
+        const hamburger = document.querySelector('.header .nav-bar .nav-list .hamburger');
+        const mobile_menu = document.querySelector('.header .nav-bar .nav-list ul');
+        const menu_item = document.querySelectorAll('.header .nav-bar .nav-list ul li a');
+        const header = document.querySelector('#header .header');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobile_menu.classList.toggle('active');
+        });
+
+        document.addEventListener('scroll', () => {
+            var scroll_position = window.scrollY;
+            if (scroll_position > 250) {
+                header.style.backgroundColor = '#29323c';
+            } else {
+                header.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+            }
+        });
+
+        menu_item.forEach((item) => {
+            item.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobile_menu.classList.toggle('active');
+            });
+        });
+
+        document.querySelector('#hero .cta').addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // ----------------------------------------------------
+        // NEW ANIMATION CONFIGURATION (ScrollReveal)
+        // ----------------------------------------------------
+        
+        // General configuration for slow reveal
+        const sr = ScrollReveal({
+            distance: '60px',  // Distance elements slide
+            duration: 800,    // Duration in ms (2.5 seconds = slow)
+            delay: 400,        // Delay before animation starts
+            reset: false       // Set to true if you want animations to repeat on scroll up
+        });
+
+        // Target Specific Elements
+        
+        // 1. General Section Titles
+        sr.reveal('.section-title, .section-title span', { 
+            delay: 200, 
+            origin: 'top' 
+        });
+
+        // 2. Services Section
+        sr.reveal('.service-top p', { 
+            delay: 400, 
+            origin: 'bottom' 
+        });
+        
+        sr.reveal('.service-category', { 
+            delay: 400, 
+            origin: 'bottom',
+            interval: 300 // Adds delay between multiple service categories
+        });
+
+        sr.reveal('.request-button-container', {
+            delay: 200,
+            origin: 'bottom'
+        });
+
+        // 3. About Section (Slide from sides)
+        sr.reveal('.about .col-left', { 
+            delay: 400, 
+            origin: 'left' // Image slides from left
+        });
+
+        sr.reveal('.about .col-right', { 
+            delay: 400, 
+            origin: 'right' // Text slides from right
+        });
+
+        // 4. Contact Section (Staggered items)
+        sr.reveal('.contact-item', { 
+            delay: 200, 
+            origin: 'bottom',
+            interval: 200 // Each contact card reveals one after another
+        });
+
+        // 5. Footer
+        sr.reveal('#footer .brand, #footer h2, #footer .social-icon, #footer p', {
+            delay: 100,
+            origin: 'bottom',
+            interval: 200
+        });
+
+    </script>
+</body>
+</html>
